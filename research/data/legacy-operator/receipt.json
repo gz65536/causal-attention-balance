@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "a53b8020ec2dc77570366ba2c6cf06054c43e3f2d580e92a48b8810f01fbbe55",
+  "tables": {
+    "results.csv": {
+      "rows": 144,
+      "sha256": "3b3c910cd5aca42210460e715167a4d5dd5017be79e672799dbd3e10fa97b168"
+    },
+    "results_all_candidates.csv": {
+      "rows": 324,
+      "sha256": "eb004a1630fbc7319be1b6cfef411cbcf5cd7c2aae51b07fe03359c06945dcfc"
+    }
+  },
+  "logs": {
+    "run_log.txt": true,
+    "numerical_log.txt": true
+  }
+}
