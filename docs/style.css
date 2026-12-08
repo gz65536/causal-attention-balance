@@ -191,6 +191,7 @@ footer div { gap:1rem; }
   .mast nav { gap:.65rem; }
   .mast nav a { font-size:.8rem; }
   .hero { padding-top:2.05rem; }
+  .settings select { min-width:0; padding-inline:.55rem .7rem; font-size:.86rem; }
   .mini-pair div { grid-template-columns:1fr; }
   .mini-pair canvas { grid-row:auto; max-width:105px; }
   .mini-pair small { margin-top:.25rem; }
@@ -201,6 +202,10 @@ footer div { gap:1rem; }
   .strip { gap:2px; }
   .strip button { font-size:.72rem; }
   footer { flex-wrap:wrap; }
+}
+@media(max-width:380px) {
+  .settings { grid-template-columns:1fr; }
+  .settings label { grid-template-columns:4.35rem minmax(0,1fr); align-items:center; }
 }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }

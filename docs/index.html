@@ -46,10 +46,10 @@
       </div>
       <div class="workbench">
         <div class="settings">
-          <label>Processes <select id="ranks"><option value="4">4 · one lane per cell</option><option value="8" selected>8 · two lanes per cell</option></select></label>
+          <label>Processes <select id="ranks"><option value="4">4 · 1 lane/cell</option><option value="8" selected>8 · 2 lanes/cell</option></select></label>
           <label>Sequence <select id="length"><option value="128">128 tokens</option><option value="256" selected>256 tokens</option></select></label>
-          <label>Layout <select id="layout"><option value="native">Contiguous</option><option value="paired" id="paired-option">Folded</option><option value="repair">Mirror repair</option><option value="custom" id="custom-option" hidden disabled>Your placement</option></select></label>
-          <label>Count <select id="metric"><option value="executed">Executed tile positions</option><option value="valid">Valid causal pairs</option></select></label>
+          <label>Layout <select id="layout"><option value="native">Contiguous</option><option value="paired" id="paired-option">Folded</option><option value="repair">Mirror repair</option><option value="custom" id="custom-option" hidden disabled>Custom order</option></select></label>
+          <label>Count <select id="metric"><option value="executed">Tile positions</option><option value="valid">Valid pairs</option></select></label>
         </div>
         <section id="placement-lab" class="placement-lab" aria-labelledby="placement-title" hidden>
           <div><h3 id="placement-title">Can you beat the four-rank limit?</h3><p>Swap neighboring cell assignments. The four input chunks stay on their ranks. You can reach all 24 orders.</p></div>
