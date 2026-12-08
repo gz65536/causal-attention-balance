@@ -1,7 +1,9 @@
 """Rebuild the interactive examples and the README figure from the paper's code."""
 from itertools import permutations
+from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import statistics
 import sys
 
@@ -116,10 +118,17 @@ def main():
     (ROOT / "docs" / "cases.js").write_bytes(text.encode("utf-8"))
     preview(data)
     site = ROOT / "docs"
-    single = (site / "index.html").read_text(encoding="utf-8")
-    single = single.replace('<html lang="en">', '<html lang="en" data-standalone="true">')
-    css = (site / "style.css").read_text(encoding="utf-8")
-    single = single.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '\n</style>')
+    index = site / "index.html"
+    css = (site / "style.css").read_bytes()
+    revision = sha256(css).hexdigest()[:12]
+    stylesheet = f'<link rel="stylesheet" href="style.css?rev={revision}">'
+    html, links = re.subn(r'<link rel="stylesheet" href="style\.css(?:\?rev=[0-9a-f]+)?">',
+                         stylesheet, index.read_text(encoding="utf-8"))
+    if links != 1:
+        raise ValueError("Expected one explorer stylesheet link")
+    index.write_bytes(html.encode("utf-8"))
+    single = html.replace('<html lang="en">', '<html lang="en" data-standalone="true">')
+    single = single.replace(stylesheet, '<style>\n' + css.decode("utf-8") + '\n</style>')
     # Inline scripts execute immediately, so mount them after the page's controls.
     scripts = []
     for name in ("cases.js", "explorer.js"):
