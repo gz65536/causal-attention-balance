@@ -1,0 +1,7 @@
+geometry,z_prior,layout,us,policy,ownership,place,peak_bytes
+2,0.0,4x4x4,146.070432942,transpose,native,weave201,13836288
+2,0.0,8x8x1,301.601175045,transpose,native,fold-pack102,15040512
+2,0.0,64x1x1,801.902778614,transpose,native,fold-pack012,17061888
+3,0.47,4x4x4,149.121501171,transpose,native,pack201,13836288
+3,0.47,8x8x1,266.332841074,transpose,native,pack012,15040512
+3,0.47,64x1x1,849.729579333,transpose,native,fold-pack012,17061888

@@ -1,0 +1,480 @@
+{
+ "ranks": 4,
+ "shape": [
+  2,
+  2,
+  1
+ ],
+ "length": 128,
+ "width": 256,
+ "heads": 8,
+ "blocks": 2,
+ "weights": 1572864,
+ "threads_per_rank": 1,
+ "affinity_cores": 4,
+ "mpi": "Microsoft MPI 10.1.12498.16 [PRE-RELEASE]",
+ "mpi4py": "4.0.3",
+ "numpy": "2.4.6",
+ "python": "3.14.10",
+ "os": "Windows",
+ "precision_timed": "float32",
+ "checks": [
+  {
+   "mode": "native",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 3.9968028886505635e-15,
+   "rows_two_boundaries": 0,
+   "payload_bytes": 0,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    528,
+    3600
+   ]
+  },
+  {
+   "mode": "cyclic",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 3.83026943495679e-15,
+   "rows_two_boundaries": 192,
+   "payload_bytes": 393216,
+   "kv_transpose_bytes": 524288,
+   "valid_pairs_minmax": [
+    2016,
+    2080
+   ]
+  },
+  {
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 4.440892098500626e-15,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 262144,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "repaired",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 4.440892098500626e-15,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 262144,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "folded",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 3.9968028886505635e-15,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 262144,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "native",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 0,
+   "payload_bytes": 0,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    528,
+    3600
+   ]
+  },
+  {
+   "mode": "cyclic",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 2.3245811462402344e-06,
+   "rows_two_boundaries": 192,
+   "payload_bytes": 196608,
+   "kv_transpose_bytes": 262144,
+   "valid_pairs_minmax": [
+    2016,
+    2080
+   ]
+  },
+  {
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "repaired",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "folded",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 2.1457672119140625e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "native",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 2.1457672119140625e-06,
+   "rows_two_boundaries": 0,
+   "payload_bytes": 0,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    528,
+    3600
+   ]
+  },
+  {
+   "mode": "cyclic",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 2.384185791015625e-06,
+   "rows_two_boundaries": 192,
+   "payload_bytes": 196608,
+   "kv_transpose_bytes": 262144,
+   "valid_pairs_minmax": [
+    2016,
+    2080
+   ]
+  },
+  {
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "repaired",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "folded",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 1.9669532775878906e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "round": 0,
+   "order": 0,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "max_rank_ms": 5.095099797472358
+  },
+  {
+   "round": 0,
+   "order": 1,
+   "mode": "repaired",
+   "policy": "shard",
+   "max_rank_ms": 5.105799995362759
+  },
+  {
+   "round": 0,
+   "order": 2,
+   "mode": "native",
+   "policy": "shard",
+   "max_rank_ms": 4.877300001680851
+  },
+  {
+   "round": 0,
+   "order": 3,
+   "mode": "cyclic",
+   "policy": "shard",
+   "max_rank_ms": 5.562999984249473
+  },
+  {
+   "round": 0,
+   "order": 4,
+   "mode": "folded",
+   "policy": "shard",
+   "max_rank_ms": 4.795499844476581
+  },
+  {
+   "round": 1,
+   "order": 0,
+   "mode": "cyclic",
+   "policy": "shard",
+   "max_rank_ms": 6.009500008076429
+  },
+  {
+   "round": 1,
+   "order": 1,
+   "mode": "folded",
+   "policy": "shard",
+   "max_rank_ms": 4.752800101414323
+  },
+  {
+   "round": 1,
+   "order": 2,
+   "mode": "repaired",
+   "policy": "shard",
+   "max_rank_ms": 4.680900136008859
+  },
+  {
+   "round": 1,
+   "order": 3,
+   "mode": "native",
+   "policy": "shard",
+   "max_rank_ms": 4.648400004953146
+  },
+  {
+   "round": 1,
+   "order": 4,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "max_rank_ms": 7.029299857094884
+  },
+  {
+   "round": 2,
+   "order": 0,
+   "mode": "cyclic",
+   "policy": "shard",
+   "max_rank_ms": 5.260800011456013
+  },
+  {
+   "round": 2,
+   "order": 1,
+   "mode": "native",
+   "policy": "shard",
+   "max_rank_ms": 5.119299981743097
+  },
+  {
+   "round": 2,
+   "order": 2,
+   "mode": "repaired",
+   "policy": "shard",
+   "max_rank_ms": 5.222500069066882
+  },
+  {
+   "round": 2,
+   "order": 3,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "max_rank_ms": 4.96360007673502
+  },
+  {
+   "round": 2,
+   "order": 4,
+   "mode": "folded",
+   "policy": "shard",
+   "max_rank_ms": 5.026000086218119
+  },
+  {
+   "round": 3,
+   "order": 0,
+   "mode": "native",
+   "policy": "shard",
+   "max_rank_ms": 7.670700084418058
+  },
+  {
+   "round": 3,
+   "order": 1,
+   "mode": "repaired",
+   "policy": "shard",
+   "max_rank_ms": 5.374199943616986
+  },
+  {
+   "round": 3,
+   "order": 2,
+   "mode": "folded",
+   "policy": "shard",
+   "max_rank_ms": 5.018999800086021
+  },
+  {
+   "round": 3,
+   "order": 3,
+   "mode": "cyclic",
+   "policy": "shard",
+   "max_rank_ms": 5.303300218656659
+  },
+  {
+   "round": 3,
+   "order": 4,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "max_rank_ms": 4.8639001324772835
+  },
+  {
+   "round": 4,
+   "order": 0,
+   "mode": "native",
+   "policy": "shard",
+   "max_rank_ms": 4.7176000662148
+  },
+  {
+   "round": 4,
+   "order": 1,
+   "mode": "folded",
+   "policy": "shard",
+   "max_rank_ms": 5.6501999497413635
+  },
+  {
+   "round": 4,
+   "order": 2,
+   "mode": "cyclic",
+   "policy": "shard",
+   "max_rank_ms": 5.305300001055002
+  },
+  {
+   "round": 4,
+   "order": 3,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "max_rank_ms": 4.868500167503953
+  },
+  {
+   "round": 4,
+   "order": 4,
+   "mode": "repaired",
+   "policy": "shard",
+   "max_rank_ms": 5.5367001332342625
+  },
+  {
+   "round": 5,
+   "order": 0,
+   "mode": "folded",
+   "policy": "shard",
+   "max_rank_ms": 5.097399931401014
+  },
+  {
+   "round": 5,
+   "order": 1,
+   "mode": "cyclic",
+   "policy": "shard",
+   "max_rank_ms": 5.101700080558658
+  },
+  {
+   "round": 5,
+   "order": 2,
+   "mode": "native",
+   "policy": "shard",
+   "max_rank_ms": 5.096700042486191
+  },
+  {
+   "round": 5,
+   "order": 3,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "max_rank_ms": 5.0802999176084995
+  },
+  {
+   "round": 5,
+   "order": 4,
+   "mode": "repaired",
+   "policy": "shard",
+   "max_rank_ms": 5.046600010246038
+  },
+  {
+   "round": 6,
+   "order": 0,
+   "mode": "repaired",
+   "policy": "shard",
+   "max_rank_ms": 5.205200053751469
+  },
+  {
+   "round": 6,
+   "order": 1,
+   "mode": "native",
+   "policy": "shard",
+   "max_rank_ms": 4.5593001414090395
+  },
+  {
+   "round": 6,
+   "order": 2,
+   "mode": "folded",
+   "policy": "shard",
+   "max_rank_ms": 5.03940018825233
+  },
+  {
+   "round": 6,
+   "order": 3,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "max_rank_ms": 5.342500051483512
+  },
+  {
+   "round": 6,
+   "order": 4,
+   "mode": "cyclic",
+   "policy": "shard",
+   "max_rank_ms": 5.637799855321646
+  }
+ ]
+}
