@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14262e">
+  <meta name="description" content="Explore how the same causal attention workload is shared across a Cartesian process grid, and compare the counts with measured CPU timings.">
+  <title>Causal attention, distributed · Zhen Gao</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cases.js"></script>
+  <script defer src="explorer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to experiment</a>
+  <header class="mast">
+    <div class="bound mast-inner">
+      <a class="wordmark" href="#top" aria-label="Causal attention, distributed, top"><i class="mark" aria-hidden="true"></i>Causal attention<span class="wordmark-dot">.</span></a>
+      <nav aria-label="Main navigation"><a href="#experiment">Experiment</a><a href="#measurements">Timings</a><a data-paper href="https://github.com/gz65536/causal-attention-balance/blob/main/manuscript.pdf">Paper</a></nav>
+    </div>
+  </header>
+  <main id="top" class="bound">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="byline">Zhen Gao <span> / </span> Interactive research note</p>
+        <h1 id="hero-title">Who does the work<br>in <em>causal attention?</em></h1>
+        <p class="lede">An early token can read very little. A late token can read almost everything. Keep the input on the same processes and see how a different grouping changes who does the work.</p>
+        <div class="hero-actions"><a class="button primary" href="#experiment">Explore the layouts <span aria-hidden="true">↓</span></a><a class="text-link" data-paper href="https://github.com/gz65536/causal-attention-balance/blob/main/manuscript.pdf">Read the paper</a></div>
+      </div>
+      <figure class="hero-figure">
+        <figcaption>One input, two assignments <small>8 processes · 256 tokens</small></figcaption>
+        <div class="mini-pair">
+          <div><canvas id="mini-native" width="224" height="224" aria-label="Contiguous ownership on the causal mask"></canvas><small>Contiguous</small><strong>14,848</strong></div>
+          <div><canvas id="mini-paired" width="224" height="224" aria-label="Folded ownership on the same causal mask"></canvas><small>Folded</small><strong>8,704</strong></div>
+        </div>
+        <p>Executed positions in the busiest cell, per head</p>
+      </figure>
+    </section>
+
+    <section id="experiment" class="experiment" aria-labelledby="experiment-title">
+      <div class="section-heading"><div><h2 id="experiment-title">Inside the process grid</h2><p>Change the layout, then select a tile or a process cell to trace its share.</p></div><button class="quiet" id="reset" type="button">Reset view</button></div>
+      <div class="presets" aria-label="Guided examples">
+        <span>Try a case</span>
+        <button type="button" data-scenario="balance">Balance with zero moves</button>
+        <button type="button" data-scenario="obstruction">Find the four-rank limit</button>
+        <button type="button" data-scenario="repair">Pay for symmetry</button>
+      </div>
+      <div class="workbench">
+        <div class="settings">
+          <label>Processes <select id="ranks"><option value="4">4 · one lane per cell</option><option value="8" selected>8 · two lanes per cell</option></select></label>
+          <label>Sequence <select id="length"><option value="128">128 tokens</option><option value="256" selected>256 tokens</option></select></label>
+          <label>Layout <select id="layout"><option value="native">Contiguous</option><option value="paired" id="paired-option">Folded</option><option value="repair">Mirror repair</option><option value="custom" id="custom-option" hidden disabled>Your placement</option></select></label>
+          <label>Count <select id="metric"><option value="executed">Executed tile positions</option><option value="valid">Valid causal pairs</option></select></label>
+        </div>
+        <section id="placement-lab" class="placement-lab" aria-labelledby="placement-title" hidden>
+          <div><h3 id="placement-title">Can you beat the four-rank limit?</h3><p>Swap neighboring cell assignments. The four input chunks stay on their ranks. You can reach all 24 orders.</p></div>
+          <div><div id="rank-order" class="rank-order" role="group" aria-label="Four rank assignments and three swap buttons">
+            <span class="rank-chip"></span><button data-swap="0" type="button" aria-label="Swap the cells assigned to ranks 0 and 1">⇄</button>
+            <span class="rank-chip"></span><button data-swap="1" type="button" aria-label="Swap the cells assigned to ranks 1 and 2">⇄</button>
+            <span class="rank-chip"></span><button data-swap="2" type="button" aria-label="Swap the cells assigned to ranks 2 and 3">⇄</button>
+            <span class="rank-chip"></span></div><p class="placement-result" id="placement-result" aria-live="polite"></p></div>
+        </section>
+        <div class="bench-main">
+          <section class="mask-area" aria-labelledby="mask-title">
+            <div class="panel-title"><h3 id="mask-title">Causal mask</h3><span>16 × 16 tokens / tile</span></div>
+            <div class="mask-canvas"><div class="axis-key">Key position <span>earlier → later</span></div>
+              <div class="axis-query">Query position <span>earlier → later</span></div>
+              <canvas id="mask" tabindex="0" role="img" aria-label="Interactive causal mask. Click a tile, use the arrow keys, or adjust the token sliders below." aria-describedby="pair-description mirror-summary">A triangular grid of query and key tiles.</canvas>
+            </div>
+            <div class="mask-legend"><span><i class="legend-grid" aria-hidden="true"></i>Computed</span><span><i class="legend-off" aria-hidden="true"></i>Masked future</span><span><i class="legend-ring" aria-hidden="true"></i>Selected tile</span><span id="mirror-legend" hidden><i class="legend-mirror" aria-hidden="true"></i>Reflected tile</span></div>
+          </section>
+          <section class="loads" aria-labelledby="cells-title">
+            <div class="panel-title"><h3 id="cells-title">Work by cell</h3><span>2 query × 2 key groups</span></div>
+            <p id="cell-instruction">Select a cell to isolate its tiles. A white tick marks its contiguous baseline.</p>
+            <div id="cells" class="cell-grid" role="group" aria-label="Highlight a process cell"></div>
+            <div class="readouts"><div><span>Total per head</span><strong id="sum">—</strong></div><div><span>Busiest cell</span><strong id="peak">—</strong></div><div><span>Input rows moved</span><strong id="moved">—</strong></div></div>
+            <p class="explanation" id="case-note" aria-live="polite"></p>
+          </section>
+        </div>
+        <div class="ownership">
+          <div class="panel-title"><h3>Input ownership</h3><span id="strip-scale"></span></div>
+          <div id="strip" class="strip" aria-label="Cell owning each 16-token tile, in time order"></div>
+          <div class="strip-foot"><span>First token</span><span>Letters identify each tile's cell; an underline marks a relocated tile.</span><span>Last token</span></div>
+        </div>
+      </div>
+      <div class="trace" id="trace">
+        <div class="trace-text"><h3>Trace a token pair</h3><p id="pair-description" aria-live="polite"></p><p class="tile-read" id="tile-description"></p>
+          <div class="visibility-scale" aria-hidden="true"><b id="visible-interval"></b><i id="key-marker"></i></div>
+          <div class="trace-key"><span>Visible key range</span><span>◆ selected key</span></div>
+        </div>
+        <div class="sliders">
+          <label for="query">Query token <output id="query-out" for="query"></output></label><input id="query" type="range" min="0" max="255" value="175">
+          <label for="key">Key token <output id="key-out" for="key"></output></label><input id="key" type="range" min="0" max="255" value="55">
+          <div class="trace-actions"><button type="button" class="trace-control" id="trace-play" aria-pressed="false">Play query sweep</button><button type="button" class="trace-control" id="mirror-toggle" aria-pressed="false" aria-controls="mirror-insight">Trace the mirror pair</button></div>
+        </div>
+        <div class="mirror-insight" id="mirror-insight" hidden><strong>Reversal of both positions</strong><p id="mirror-summary" aria-live="polite"></p><p id="mirror-placement"></p><a href="#mask-title">See both tiles in the mask ↑</a></div>
+      </div>
+      <details><summary>How are pairs counted?</summary><p>A query at position <i>t</i> can read keys 0 through <i>t</i>, including itself. A tile entirely below the diagonal contains 256 valid pairs. A diagonal tile contains 136 valid pairs, but the tile-skipping kernel evaluates all 256 positions in it. Future tiles are skipped. “Input rows moved” counts full-width rows crossing ranks on entry; the experiments also restore the caller's layout on exit.</p></details>
+    </section>
+
+    <section id="measurements" class="timing" aria-labelledby="time-title">
+      <div class="timing-intro"><p class="byline">Recorded CPU runs</p><h2 id="time-title">Did balance make it faster?</h2><p>At eight processes and 256 tokens the folded layout lowered peak work by 41.4%. The faster layout changed across three runs on the same host.</p><p class="small">Each point is the median of seven timed two-block forwards using the tile-skipping kernel. Lower is faster. These measurements stay fixed as you explore the layouts above.</p><a class="text-link" data-measurement href="https://github.com/gz65536/causal-attention-balance/tree/main/research">Inspect the raw runs</a></div>
+      <div class="timing-data"><div class="panel-title"><h3>Two-block forward time</h3><span>milliseconds</span></div><div class="time-legend"><span><i></i>Contiguous</span><span><i></i>Folded</span></div>
+        <div class="time-chart" id="time-chart"></div>
+        <table id="time-table"><caption class="sr">Median forward time in milliseconds</caption><thead><tr><th scope="col">Run</th><th scope="col">Contiguous</th><th scope="col">Folded</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+    <section class="paper-notes" aria-labelledby="notes-title"><h2 id="notes-title">What the proof covers</h2>
+      <details><summary>When can whole chunks stay where they are?</summary><p>For an even number of processes with equal contiguous input chunks, a single causal sequence, and query and key inputs seeded inside each cell, a static zero-move placement can balance all valid pairs exactly if and only if the number of head lanes per cell is even. The four-process example exhausts all 24 zero-move placements to select its best valid-pair peak.</p></details>
+      <details><summary>What does mirror symmetry cost?</summary><p>For an even-length sequence and even cell capacities, count the token pairs <i>(t, L−1−t)</i> that start in different cells. Exactly that many rows must move to enforce reversal symmetry. A spatially compact group of physical processes can split more of these pairs. The paper studies this trade-off on a separate 64-rank mesh.</p></details>
+      <details><summary>Where does the example stop applying?</summary><p>Packed documents change which positions can attend to one another. Backward passes, decoding, heterogeneous heads and accelerator timings also need their own tests. The interactive counts use a single sequence, a fixed incoming layout and 16-token tiles.</p></details>
+    </section>
+    <footer><span>Zhen Gao · 2026</span><div><a data-repo href="https://github.com/gz65536/causal-attention-balance">Source on GitHub</a><a data-license href="https://github.com/gz65536/causal-attention-balance/blob/main/LICENSE">MIT License</a></div></footer>
+  </main>
+  <noscript><p class="no-js">The interactive mask needs JavaScript. The paper and its static figures are available from the Paper link above.</p></noscript>
+</body>
+</html>
