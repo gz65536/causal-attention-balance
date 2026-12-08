@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Preserve the exact bytes covered by the frozen research manifest.
+research/** -text !eol
+*.pdf binary
+*.png binary
+*.gz binary
+*.zip binary

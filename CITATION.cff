@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the paper, code, or measurements."
+title: "When Can Causal Attention Be Exactly Balanced Without Moving Its Input?"
+authors:
+  - family-names: Gao
+    given-names: Zhen
+version: "1.0"
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/gz65536/causal-attention-balance"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Gao
+      given-names: Zhen
+  title: "When Can Causal Attention Be Exactly Balanced Without Moving Its Input? Parity, redistribution and locality on Cartesian process grids"
+  year: 2026
+  url: "https://github.com/gz65536/causal-attention-balance"
+  notes: "Independent research preprint, version 1.0."
