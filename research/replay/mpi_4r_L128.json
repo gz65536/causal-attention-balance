@@ -1,0 +1,591 @@
+{
+ "ranks": 4,
+ "shape": [
+  2,
+  2,
+  1
+ ],
+ "length": 128,
+ "width": 256,
+ "heads": 8,
+ "blocks": 2,
+ "weights": 1572864,
+ "threads_per_rank": 1,
+ "affinity_cores": 4,
+ "mpi": "Microsoft MPI 10.1.12498.16 [PRE-RELEASE]",
+ "mpi4py": "4.0.3",
+ "numpy": "2.4.6",
+ "python": "3.14.10",
+ "os": "Windows",
+ "tile": 1,
+ "precision_timed": "float32",
+ "checks": [
+  {
+   "mode": "native",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 3.9968028886505635e-15,
+   "rows_two_boundaries": 0,
+   "payload_bytes": 0,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    528,
+    3600
+   ]
+  },
+  {
+   "mode": "cyclic",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 3.83026943495679e-15,
+   "rows_two_boundaries": 192,
+   "payload_bytes": 393216,
+   "kv_transpose_bytes": 524288,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2016,
+    2080
+   ]
+  },
+  {
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 4.440892098500626e-15,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 262144,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "repaired",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 4.440892098500626e-15,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 262144,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "folded",
+   "policy": "shard",
+   "seed": 41,
+   "dtype": "float64",
+   "error": 3.9968028886505635e-15,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 262144,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "native",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 0,
+   "payload_bytes": 0,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    528,
+    3600
+   ]
+  },
+  {
+   "mode": "cyclic",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 2.3245811462402344e-06,
+   "rows_two_boundaries": 192,
+   "payload_bytes": 196608,
+   "kv_transpose_bytes": 262144,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2016,
+    2080
+   ]
+  },
+  {
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "repaired",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "folded",
+   "policy": "shard",
+   "seed": 19,
+   "dtype": "float32",
+   "error": 2.1457672119140625e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "native",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 2.1457672119140625e-06,
+   "rows_two_boundaries": 0,
+   "payload_bytes": 0,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    528,
+    3600
+   ]
+  },
+  {
+   "mode": "cyclic",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 2.384185791015625e-06,
+   "rows_two_boundaries": 192,
+   "payload_bytes": 196608,
+   "kv_transpose_bytes": 262144,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2016,
+    2080
+   ]
+  },
+  {
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "repaired",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 1.9073486328125e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  },
+  {
+   "mode": "folded",
+   "policy": "shard",
+   "seed": 108,
+   "dtype": "float32",
+   "error": 1.9669532775878906e-06,
+   "rows_two_boundaries": 128,
+   "payload_bytes": 131072,
+   "kv_transpose_bytes": 0,
+   "kernel": "dense",
+   "executed_pairs_minmax": [
+    4096,
+    4096
+   ],
+   "valid_pairs_minmax": [
+    2064,
+    2064
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "round": 0,
+   "order": 0,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 9.42900008521974
+  },
+  {
+   "round": 0,
+   "order": 1,
+   "mode": "repaired",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 8.821900002658367
+  },
+  {
+   "round": 0,
+   "order": 2,
+   "mode": "native",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 11.604500003159046
+  },
+  {
+   "round": 0,
+   "order": 3,
+   "mode": "cyclic",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 6.079199956730008
+  },
+  {
+   "round": 0,
+   "order": 4,
+   "mode": "folded",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 6.186099955812097
+  },
+  {
+   "round": 1,
+   "order": 0,
+   "mode": "cyclic",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 6.0038999654352665
+  },
+  {
+   "round": 1,
+   "order": 1,
+   "mode": "folded",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 5.692599806934595
+  },
+  {
+   "round": 1,
+   "order": 2,
+   "mode": "repaired",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 6.338899955153465
+  },
+  {
+   "round": 1,
+   "order": 3,
+   "mode": "native",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 5.774900084361434
+  },
+  {
+   "round": 1,
+   "order": 4,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 6.542399991303682
+  },
+  {
+   "round": 2,
+   "order": 0,
+   "mode": "cyclic",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 9.514800040051341
+  },
+  {
+   "round": 2,
+   "order": 1,
+   "mode": "native",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 5.957799963653088
+  },
+  {
+   "round": 2,
+   "order": 2,
+   "mode": "repaired",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 6.626100046560168
+  },
+  {
+   "round": 2,
+   "order": 3,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 8.154799928888679
+  },
+  {
+   "round": 2,
+   "order": 4,
+   "mode": "folded",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 7.555900141596794
+  },
+  {
+   "round": 3,
+   "order": 0,
+   "mode": "native",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 6.103100022301078
+  },
+  {
+   "round": 3,
+   "order": 1,
+   "mode": "repaired",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 7.0686000399291515
+  },
+  {
+   "round": 3,
+   "order": 2,
+   "mode": "folded",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 7.833200041204691
+  },
+  {
+   "round": 3,
+   "order": 3,
+   "mode": "cyclic",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 6.506999954581261
+  },
+  {
+   "round": 3,
+   "order": 4,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 7.230800110846758
+  },
+  {
+   "round": 4,
+   "order": 0,
+   "mode": "native",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 5.8259000070393085
+  },
+  {
+   "round": 4,
+   "order": 1,
+   "mode": "folded",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 9.388200007379055
+  },
+  {
+   "round": 4,
+   "order": 2,
+   "mode": "cyclic",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 10.921899927780032
+  },
+  {
+   "round": 4,
+   "order": 3,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 9.437699802219868
+  },
+  {
+   "round": 4,
+   "order": 4,
+   "mode": "repaired",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 7.9351000022143126
+  },
+  {
+   "round": 5,
+   "order": 0,
+   "mode": "folded",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 10.837699985131621
+  },
+  {
+   "round": 5,
+   "order": 1,
+   "mode": "cyclic",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 8.838400011882186
+  },
+  {
+   "round": 5,
+   "order": 2,
+   "mode": "native",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 8.967399829998612
+  },
+  {
+   "round": 5,
+   "order": 3,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 13.993999920785427
+  },
+  {
+   "round": 5,
+   "order": 4,
+   "mode": "repaired",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 6.891400087624788
+  },
+  {
+   "round": 6,
+   "order": 0,
+   "mode": "repaired",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 10.141699807718396
+  },
+  {
+   "round": 6,
+   "order": 1,
+   "mode": "native",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 10.423899861052632
+  },
+  {
+   "round": 6,
+   "order": 2,
+   "mode": "folded",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 10.21750015206635
+  },
+  {
+   "round": 6,
+   "order": 3,
+   "mode": "rank_mirror",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 10.063699912279844
+  },
+  {
+   "round": 6,
+   "order": 4,
+   "mode": "cyclic",
+   "policy": "shard",
+   "kernel": "dense",
+   "max_rank_ms": 9.51909995637834
+  }
+ ]
+}
