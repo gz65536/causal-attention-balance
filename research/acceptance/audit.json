@@ -1,0 +1,23 @@
+{
+  "exhaustive_ownerships": 43700,
+  "assignment_oracles": 176,
+  "construction_cases": 28,
+  "feasible_locality_certificates": 44,
+  "infeasible_by_bipartition": 2,
+  "trace_candidates": 12504,
+  "envelope_rows": 220,
+  "whole_chunk_hand_check": {
+    "contiguous": {
+      "empty_ranks": 24,
+      "max_pairs": 262144
+    },
+    "interleaved": {
+      "empty_ranks": 0,
+      "max_pairs": 131328
+    }
+  },
+  "checks": 108,
+  "timed_forwards": 252,
+  "max_abs_fp32": 2.9802322387695312e-06,
+  "max_abs_fp64": 5.10702591327572e-15
+}
